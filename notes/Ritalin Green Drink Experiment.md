@@ -1,42 +1,32 @@
 ---
-date_started: 2025-07-01
+status: 🫘 Not started
+description: (THIS MUST BE FILLED IN)
+category: (Uncategorized)
+title:
+related_projects:
+  - "[[Caring for Myself]]"
+  - "[[Design for Your Loved Ones - Developing a Design Practice for Love, Care & Dying]]"
+parent_node:
+date:
+date_started:
+share_to_public: true
+thumbnail_URL: "[[GreenDrinkPill.png]]"
+public_URL:
 tags:
   - project
-  - category/professionaldevelopment
-status: 🫘 Not started
 source:
-category: (Uncategorized)
-priority: 🔺🔺🔺🔺
-parent_node:
-  - "[[Haplos]]"
-googledrive_URL: https://drive.google.com/open?id=1eJnpDS3W9DYRvShrSAK2QzJ1N37LcAWH&usp=drive_fs
-genAI_chat_URL: https://chatgpt.com/share/68a80c81-6614-8005-b38c-22366674ad36
-chatGPT_URL: https://chatgpt.com/share/688c5e3d-edfc-8005-8d93-e3c7a0fa487c
-perplexity_URL: https://www.perplexity.ai/search/what-can-you-infer-from-this-c-IPuHd1B5RRu_grS0vbDL3Q?1=d
-notebookLLM_URL: https://notebooklm.google.com/notebook/e751a337-23fd-4cf3-8200-dae548e684b8
-description: (THIS MUST BE FILLED IN)
-title: University Innovation Fellowship 2025
-related_projects:
-  - "[[Caring for Nanay]]"
-date:
-share_to_public: true
-thumbnail_URL:
-public_URL:
+priority: 🔺
+genAI_chat_URL:
+googledrive_URL:
+notebookLLM_URL:
+perplexity_URL:
+chatGPT_URL:
 UID:
 ---
 
 > [!NOTE]+ # Todo 
-> - [x] Apply for FRG? What would I need it for> ✅ 2025-08-15
-> - [x] To do with UPSCALE ✅ 2025-08-15
-> 	- [x] Confirm what funds exactly can I get at this point? ✅ 2025-08-15
-> 	- [x] Should I secure additional funding? ✅ 2025-08-15
-> - [ ] Watch all the previous videos
-> 	- [ ] Follow up on uploading of previous videos
-> - [ ] When do I consider my team formed?
-> 	- [x] Regarding Team Coach: I just realized that Meggy is acting as Team Coach or EL for some other teams. Would it be maybe a good fit if she was part of the Haplos team? ✅ 2025-08-21
-> 	- [ ] Do I need to get in touch with Cenevix Manago?
-> 	- [x] Do I need to find an Entrepreneur Lead
-> - [x] Book classpass classes 
+> - [x] Todo 1
+> - [x] Todo 2
 >    
 >> [!check]+ # Other todo
 >> ```tasks
@@ -47,17 +37,7 @@ UID:
 ---
 
 > [!NOTE]+ # Notes
-> ## Potential leads
-> * Teacher Jessica
-> 	* [Reforma Studio](https://www.instagram.com/reformastudio.ph/?hl=en), UP Town Center
-> 	* Advocate for mindful movement
-> 	* Alumna of CHK in UPD
-> * Corrective Care Physical Therapy Clinic
-> 	* Referral from teacher Jessica
-> 	* https://web.facebook.com/correctivecareptmarikina/?_rdc=1&_rdr 
-> * Slimmers World
-> * Gary de Ocampo, GICD , Centre Medicale Internationale 
-
+> Lorem ipsum
 ---
 
 > [!NOTE]+ # Mentions
@@ -128,13 +108,12 @@ UID:
 ---
 
 > [!NOTE]+ # Related Links
-> * UIF 2S24 (Batch 8): https://docs.google.com/spreadsheets/d/1i5GGH55XrUfkek_K6UQ6jQ8hSgdPWBRwNU_Uu2NM7Wc/edit?gid=0#gid=0 
-> * Haplos Workbook: https://docs.google.com/presentation/d/1jnORgJbd_QKpF2E5DQ_G_fGmeLSxYxgg/edit?slide=id.g26fd25dde6d_0_0#slide=id.g26fd25dde6d_0_0 
-
+> * Link 1
+> * Link 2
 ---
 
 > [!NOTE]- # Metadata
-> [!example]- Suggested tags
+> ## Suggested tags
 > #methods
 > #theory
 > #reflection
