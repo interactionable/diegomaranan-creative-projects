@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  /* 1. Container Setup */
+  #slideshow-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    margin: 0 auto;
+    background: #000;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  /* 2. Crossfade Image Setup */
+  .slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+  }
+  .slide.active {
+    opacity: 1;
+  }
+
+  /* 3. Festive Overlay (Now uses Crossfade logic) */
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; 
+    z-index: 10;
+    box-sizing: border-box;
+    opacity: 0;
+  }
+  .overlay.active {
+    opacity: 1;
+  }
+
+  /* 4. Realistic CSS Balloons */
+  .balloon {
+    position: absolute;
+    width: 45px;
+    height: 60px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    z-index: 11;
+  }
+
+  .balloon::before {
+    content: "";
+    position: absolute;
+    top: 15%;
+    left: 15%;
+    width: 20%;
+    height: 30%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: rotate(-30deg);
+  }
+
+  .knot {
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+  }
+
+  /* 5. User Controls */
+  #controls {
+    text-align: center;
+    margin-top: 15px;
+    font-family: sans-serif;
+    background: #f4f4f4;
+    padding: 10px;
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+  }
+  input[type="number"] {
+    width: 60px;
+  }
+  button {
+    padding: 5px 10px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    background: #fff;
+    border-radius: 4px;
+  }
+  button:hover {
+    background: #eee;
+  }
+</style>
+</head>
+<body>
+
+<div id="slideshow-container">
+  <img id="slide1" class="slide active" src="" alt="">
+  <img id="slide2" class="slide" src="" alt="">
+  <!-- Two overlays to allow cross-fading -->
+  <div id="overlay1" class="overlay active"></div>
+  <div id="overlay2" class="overlay"></div>
+</div>
+
+<div id="controls">
+  <label>Display (sec): 
+    <input type="number" id="displayTime" value="5" min="1">
+  </label>
+  <label>Crossfade (sec): 
+    <input type="number" id="fadeTime" value="1" min="0" step="0.5">
+  </label>
+  <label>
+    <input type="checkbox" id="toggleBalloons" checked> Show Balloons
+  </label>
+  <button id="fullscreenBtn">Fullscreen</button>
+</div>
+
+<script>
+  // --- CONFIGURATION ---
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz9270aAkk2ehcCBbA_c2nX6rfwgTNslmvuOWE-3hZv0Lba-WmL2KBN8OH0EVwE_EbmCg/exec'; 
+  
+  let allKnownImages = new Set(); 
+  let queue = [];                 
+  let currentActiveElement = 1;   
+  let slideTimer = null;
+  const numBalloons = 5;
+
+  // --- LOGIC: Balloon Generation ---
+  // Now accepts a specific container to build balloons inside
+  function createBalloons(container) {
+    container.innerHTML = ''; // Clear out the old balloons
+    const colors = [
+      'rgba(138, 43, 226, 0.6)', 
+      'rgba(138, 43, 226, 0.7)',
+      'rgba(65, 105, 225, 0.6)', 
+      'rgba(65, 105, 225, 0.7)'
+    ];
+    
+    for (let i = 0; i < numBalloons; i++) {
+      const balloon = document.createElement('div');
+      balloon.className = 'balloon';
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      balloon.style.background = color;
+      
+      const isLeft = Math.random() > 0.5;
+      const xPos = isLeft ? (Math.random() * 13 + 2) : (Math.random() * 12 + 80);
+      const yPos = Math.random() * 80 + 5; 
+      
+      balloon.style.left = `${xPos}%`;
+      balloon.style.top = `${yPos}%`;
+      
+      const knot = document.createElement('div');
+      knot.className = 'knot';
+      knot.style.borderBottom = `8px solid ${color}`;
+      
+      balloon.appendChild(knot);
+      container.appendChild(balloon);
+    }
+  }
+
+  // --- LOGIC: Fetch and Queue ---
+  async function fetchImages() {
+    try {
+      const response = await fetch(APPS_SCRIPT_URL);
+      const newImages = await response.json();
+      
+      let newlyFound = [];
+      newImages.forEach(img => {
+        if (!allKnownImages.has(img)) {
+          allKnownImages.add(img);
+          newlyFound.push(img);
+        }
+      });
+
+      if (newlyFound.length > 0) {
+        if (queue.length === 0) {
+          queue = newlyFound;
+          shuffleArray(queue);
+          showNextSlide(); 
+        } else {
+          newlyFound.forEach((img, index) => {
+            if (index < 2) {
+              const insertIndex = Math.floor(Math.random() * Math.min(3, queue.length + 1));
+              queue.splice(insertIndex, 0, img);
+            } else {
+              const insertIndex = Math.floor(Math.random() * (queue.length + 1));
+              queue.splice(insertIndex, 0, img);
+            }
+          });
+        }
+      }
+    } catch (error) {
+      console.error("Failed to fetch images", error);
+    }
+  }
+
+  function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+  }
+
+  // --- LOGIC: Display and Crossfade ---
+  function showNextSlide() {
+    if (queue.length === 0) return;
+    
+    clearTimeout(slideTimer); 
+
+    const nextImgSrc = queue.shift();
+    queue.push(nextImgSrc);
+
+    const displayTimeMs = document.getElementById('displayTime').value * 1000;
+    const fadeTimeSec = document.getElementById('fadeTime').value;
+
+    const img1 = document.getElementById('slide1');
+    const img2 = document.getElementById('slide2');
+    const overlay1 = document.getElementById('overlay1');
+    const overlay2 = document.getElementById('overlay2');
+    
+    const nextImgElement = currentActiveElement === 1 ? img2 : img1;
+    const currentImgElement = currentActiveElement === 1 ? img1 : img2;
+    const nextOverlay = currentActiveElement === 1 ? overlay2 : overlay1;
+    const currentOverlay = currentActiveElement === 1 ? overlay1 : overlay2;
+
+    // Generate fresh balloons in the hidden overlay before we fade it in
+    createBalloons(nextOverlay);
+
+    const preloader = new Image();
+    
+    preloader.onload = () => {
+      // Setup image sources and transition times
+      nextImgElement.src = nextImgSrc;
+      nextImgElement.style.transition = `opacity ${fadeTimeSec}s ease-in-out`;
+      currentImgElement.style.transition = `opacity ${fadeTimeSec}s ease-in-out`;
+      nextOverlay.style.transition = `opacity ${fadeTimeSec}s ease-in-out`;
+      currentOverlay.style.transition = `opacity ${fadeTimeSec}s ease-in-out`;
+
+      setTimeout(() => {
+        // Crossfade both images and overlays simultaneously
+        nextImgElement.classList.add('active');
+        currentImgElement.classList.remove('active');
+        nextOverlay.classList.add('active');
+        currentOverlay.classList.remove('active');
+        
+        currentActiveElement = currentActiveElement === 1 ? 2 : 1;
+        
+        slideTimer = setTimeout(showNextSlide, displayTimeMs);
+      }, 50);
+    };
+
+    preloader.onerror = () => {
+      console.error("Image failed to load, skipping:", nextImgSrc);
+      showNextSlide();
+    };
+
+    preloader.src = nextImgSrc;
+  }
+
+  // --- LOGIC: UI Controls (Toggle & Fullscreen) ---
+  document.getElementById('toggleBalloons').addEventListener('change', function(e) {
+    const overlays = document.querySelectorAll('.overlay');
+    overlays.forEach(overlay => {
+      overlay.style.display = e.target.checked ? 'block' : 'none';
+    });
+  });
+
+  document.getElementById('fullscreenBtn').addEventListener('click', () => {
+    const container = document.getElementById('slideshow-container');
+    if (!document.fullscreenElement) {
+      container.requestFullscreen().catch(err => {
+        alert(`Error attempting to enable fullscreen: ${err.message}`);
+      });
+    } else {
+      document.exitFullscreen();
+    }
+  });
+
+  // Run initial setups
+  createBalloons(document.getElementById('overlay1'));
+  setInterval(fetchImages, 30000);
+  fetchImages();
+</script>
+</body>
+</html>
