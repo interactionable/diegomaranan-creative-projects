@@ -19,7 +19,7 @@ priority: 🔺
 genAI_chat_URL:
 googledrive_URL:
 notebookLLM_URL:
-perplexity_URL:
+perplexity_URL: https://www.perplexity.ai/spaces/design-for-your-loved-ones-dev-kSTrtiKvQU2rxkrOHBcHOQ/78983bfe-b433-4ff0-9541-395a896696cf
 chatGPT_URL:
 UID:
 ---

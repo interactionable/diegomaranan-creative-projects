@@ -22,7 +22,7 @@ perplexity_URL:
 chatGPT_URL:
 UID:
 ---
-
+ 
 > [!NOTE]+ # Todo 
 > - [x] Todo 1
 > - [x] Todo 2
